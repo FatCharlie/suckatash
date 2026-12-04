@@ -1,0 +1,25 @@
+suckatash benchmark (CPU, NumPy float64 BLAS)
+
+Linear: W is 4096x4096, batch k=1, n=1024   (correct: True)
+  plaintext float64 matmul           9.11 ms
+  plaintext exact mod 2^32          74.70 ms
+  client encrypt                    17.86 ms
+  server W @ C (online)             75.40 ms      8.3x plaintext
+  client decrypt                    16.37 ms
+  online total                     109.64 ms     12.0x plaintext
+  server hint W @ A (offline)     1420.57 ms   once per W, reusable for every query
+  upload 0.02 MB, download 0.016 MB + hint 16.8 MB (once)
+
+Linear: W is 4096x4096, batch k=64, n=1024   (correct: True)
+  plaintext float64 matmul          55.21 ms
+  plaintext exact mod 2^32         122.43 ms
+  client encrypt                    59.42 ms
+  server W @ C (online)            164.85 ms      3.0x plaintext
+  client decrypt                    56.64 ms
+  online total                     280.90 ms      5.1x plaintext
+  server hint W @ A (offline)     1416.50 ms   once per W, reusable for every query
+  upload 1.05 MB, download 1.049 MB + hint 16.8 MB (once)
+
+GSW n=256: one AND gate    108.3 ms   ciphertext 2.1 MB   (decrypts to 0)
+
+GSW n=1024: one AND gate   5691.4 ms   ciphertext 33.6 MB   (decrypts to 0)
